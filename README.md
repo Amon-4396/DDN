@@ -1,10 +1,5 @@
 # DDN: Dual-modal Dual-path Network for Event-based Motion Deblurring
 
-Official PyTorch implementation of **DDN** (Dual-modal Dual-path Network), an
-event-based single-image motion deblurring method. The framework uses a dual-path
-encoder-decoder (DPM) and an Event-Supervised Image Reconstruction (ESIR) module
-with bidirectional cross-modal co-purification.
-
 This repository is the reproducible release accompanying the manuscript. It
 contains the training/evaluation code, ablation variants, dataset-preparation
 scripts, metric scripts, configuration files, example logs, and the pretrained
