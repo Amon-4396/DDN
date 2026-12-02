@@ -131,36 +131,6 @@ python test_lite.py
 Set `test_load_path` and `pre_trained_model` inside `test_lite.py` for the
 dataset and checkpoint you want to evaluate.
 
-## Ablation studies
-
-Each ablation variant has its own model file and training/evaluation entry.
-All variants keep depth, channels, loss, schedule and training data fixed; only
-the ablated component changes.
-
-| Table | Variant | Model file | Train entry | Test entry |
-| --- | --- | --- | --- | --- |
-| Table 3 | image-only (no dual path) | `model_image_only.py` | - | - |
-| Table 3 | dual-path encoder only | `model_encoder_only.py` | - | - |
-| Table 3 | full DPM | `model.py` | `train_lite.py` | `test_lite.py` |
-| Table 4 | ESIR Case 1 (softmax mul) | `model_esir_cases.py` | - | - |
-| Table 4 | ESIR Case 2 (concat conv) | `model_esir_cases.py` | - | - |
-| Table 4 | ESIR Case 3 (event as Q) | `model_esir_cases.py` | - | - |
-| Table 4 | ESIR Case 4 (image as Q) | `model_esir_cases.py` | - | - |
-| Table 4 | full ESIR | `model.py` | `train_lite.py` | `test_lite.py` |
-| Reviewer ablation | events in decoder only | `model_decoder_only.py` | `train_decoder_only.py` | `test_decoder_only.py` |
-| Reviewer ablation | events in encoder only | `model_encoder_only.py` | - | - |
-
-Training commands for the ablation variants that include a training entry:
-
-```bash
-# events in decoder only
-python train_decoder_only.py -config cfg.yml --gpus 0,1,2,3 --batch 4
-```
-
-For the variants without a dedicated training entry, replace the `from model
-import Model` import in `train_lite.py` with the corresponding model file, or
-adapt one of the existing `train_*.py` scripts.
-
 ## Parameters and FLOPs
 
 Each model file provides a `__main__` entry that prints its parameter count and
