@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+
+# IDE
+.idea/
+.vscode/
+
+# Large data / checkpoints (not tracked in git)
+checkpoint/
+dataset/
+tensorboard/
+*.pth
+*.ckpt
+*.h5
+*.npz
+
+# OS
+.DS_Store
+Thumbs.db

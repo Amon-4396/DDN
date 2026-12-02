@@ -1,0 +1,10 @@
+torch==1.9.1
+torchvision==0.10.1
+numpy==1.21.2
+h5py
+scikit-image
+PyYAML
+einops
+opencv-python
+thop
+tensorboard

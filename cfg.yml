@@ -1,0 +1,19 @@
+data:
+    datasets: "/home/disk1/zzh/event_deblur/dataset/GOPRO_stack/train"
+    val_datasets: "/home/disk1/zzh/event_deblur/dataset/GOPRO_stack/test"
+    pre_model: ""
+    img_size: [720, 1280]   # 720x1280 (GoPro), 260x320 (REBlur)
+    crop_size: [256, 256]
+train:
+    device_ids: [0, 1, 2, 3]
+    batch_size: 4
+    total_iters: 250000
+optim:
+    weight_decay: !!float 1e-4
+    optimizer: "AdamW"
+    lr: !!float 2e-4
+    min_lr: !!float 1e-7
+    beta1: 0.9
+    beta2: 0.99
+    amsgrad: false
+    eps: 0.00000001

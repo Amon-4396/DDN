@@ -1,0 +1,19 @@
+name: ddn
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.8
+  - pytorch=1.9.1
+  - torchvision=0.10.1
+  - numpy=1.21.2
+  - h5py
+  - scikit-image
+  - pyyaml
+  - opencv
+  - pip
+  - pip:
+      - einops
+      - thop
+      - tensorboard
