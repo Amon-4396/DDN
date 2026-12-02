@@ -21,17 +21,13 @@ model download link.
 ├── Dataset.py                # h5 dataset + data loading
 ├── train_lite.py             # training entry (full model)
 ├── test_lite.py              # evaluation entry (full model)
-├── test_image_baseline.py    # image-only baseline evaluation
 ├── cfg.yml                   # training / evaluation configuration
 ├── metrics.py                # PSNR / SSIM metrics
 ├── list_splits.py            # generate exact train/test split list
 ├── split_GOPRO_list.txt      # exact GoPro train/test split
 ├── split_REBLUR_list.txt     # exact REBlur train/test split
-├── baseline/                 # comparison methods (models only)
 ├── data_preparation/         # dataset preparation and event-voxel scripts
 ├── logs/                     # example training / evaluation logs
-├── model_*.py                # ablation variants (with a __main__ FLOPs/params entry)
-├── train_*.py / test_*.py    # ablation training / evaluation entries
 ├── requirements.txt          # pip dependencies
 └── environment.yml           # conda environment
 ```
@@ -128,15 +124,11 @@ dataset and checkpoint you want to evaluate.
 
 ## Parameters and FLOPs
 
-Each model file provides a `__main__` entry that prints its parameter count and
+Model file provides a `__main__` entry that prints its parameter count and
 FLOPs via thop:
 
 ```bash
 python model.py                # full DDN
-python model_esir_cases.py     # Table 4 four cases
-python model_image_only.py     # image-only
-python model_encoder_only.py   # encoder-only
-python model_decoder_only.py   # decoder-only
 ```
 
 ## Metrics
